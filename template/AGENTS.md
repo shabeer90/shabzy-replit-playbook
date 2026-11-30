@@ -6,7 +6,7 @@ Playbook: https://github.com/shabeer90/shabzy-replit-playbook, version `<x.y.z>`
 
 ## How work happens
 
-- **GitHub is the source of truth.** Every change goes on a branch through a pull request. Never push to `main`. Never merge a PR unless the autonomy level in `ORG.md` allows it for that kind of change. Replit publishes only from `main`. A merged PR is not live until the owner pulls in the Replit Shell and republishes (the `release` skill).
+- **GitHub is the source of truth.** Every change goes on a branch through a pull request. Never push to `main`. Never merge a PR unless the autonomy level under **Roles** allows it for that kind of change (`ORG.md` says what each level allows). Replit publishes only from `main`. A merged PR is not live until the owner pulls in the Replit Shell and republishes (the `release` skill).
 - **The owner decides** scope, anything that goes live, and every judgement call. Agents research, dry-run and propose.
 - **Pick the lane first** with the `lane` skill (`.agents/skills/lane/SKILL.md`): Fix, Feature or Bet, by whether the change can be undone. The lane decides whether it needs a PRD, a review and a careful release. Every PR description starts with the skill's four header lines, and CI checks them.
 - **No PRD, no feature.** Only Features and Bets under **Now** in `docs/ROADMAP.md`, with an approved PRD in `docs/prd/`, get built. Every other idea, including your own suggestions, goes under **Parked ideas** with its source and the date. A Fix skips the PRD and says `PRD: fix`.
