@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.0.2 (30 Nov 2026)
+
+Second proofread of 3.0.
+- **Claude Code couldn't copy the template's hooks README.** Its test secret matched the guard's own `ghp_` pattern, so writing or committing the file was blocked. The test now builds the value at run time.
+- **Scripts run with `bash`** in CI, the build example and `replit.md`, so a copy that loses the executable bit still works.
+- **Setup and upgrade order:** the setup PRD is reviewed in PRD mode before the owner approves it; the upgrade works on a branch from the start, adds `write_version.sh` and `SITE_URL`, and lists every one-way path that makes it a Bet. Both say which placeholders to fill and which to leave.
+- **Accuracy:** the drift check doesn't catch new uncommitted files, so run `git status --short` before publishing; `pr-lane.yml` keeps its read-only credentials to fetch the PR; the CI baseline lists the secret scan and design-system check; autonomy level 2 appears in the lane skill and `replit.md`; exploring projects do the starter setup.
+- Learnings: three Home links pointed at the release loop for lessons it doesn't cover. Wording fixes across PLAYBOOK, README and the template.
+
 ## 3.0.1 (28 Nov 2026)
 
 Proofread of 3.0.
@@ -14,7 +23,7 @@ Proofread of 3.0.
 
 Process now depends on whether a change can be undone, and the rails that matter hold without Claude Code.
 
-- **Lanes (rule 31).** Every change is a Fix, a Feature or a Bet. A one-way door (money, sent messages, deleted data, sign-in, secrets, personal data, public claims, URLs, anything that can't be switched off fast or wouldn't be noticed) is a Bet however small. A Fix needs CI and the owner's read; a Feature a one-page PRD, one review and QA; a Bet a full PRD with an Undo, a PRD review, and a watched release. From Bezos's one-way and two-way doors, and Matt Pocock's `/pr` door line.
+- **Lanes (rule 31).** Every change is a Fix, a Feature or a Bet. A one-way door (money, sent messages, deleted data, sign-in, secrets, personal data, public claims, URLs, anything that can't be switched off fast or wouldn't be noticed) is a Bet however small. A Fix needs CI and the owner's read; a Feature a one-page PRD, one review, and QA if it touches the app; a Bet a full PRD with an Undo, a PRD review, and a watched release. From Bezos's one-way and two-way doors, and Matt Pocock's `/pr` door line.
 - **Enforced in CI, for every author.** `pr-lane.yml` runs `scripts/check_lane.py`: the PR description must carry Lane, Door, Blast radius and PRD lines; a PR touching a path in `config/lanes.json` must be a Bet; a Fix adding over 100 lines must be a Feature (deletions don't count); a Feature or Bet must link an approved PRD, and a Bet's PRD must have an Undo. Rule 29 was enforced only by the Claude Code hook before.
 - **A PR can't loosen its own lane check.** `pr-lane.yml` runs on `pull_request_target`, so the workflow, `check_lane.py` and `config/lanes.json` all come from the base branch, and the PR's files are read from git as data, never run. Paths match whatever their case (`PaymentForm.tsx` is a payment file). A PRD added in the same PR is approved by the owner's merge (rule 29).
 - **Live drift check (rule 1).** The build writes its commit to `version.txt` (`scripts/write_version.sh`), and the daily `live-drift.yml` fails when the live site runs uncommitted changes or a commit not on `main`, or is more than a day behind `main` on anything but docs. Lockfiles an install step rewrites don't count as uncommitted. Replit publishes the workspace, so branch protection alone never covered this.

@@ -6,7 +6,7 @@ Most of what's here I learned the hard way, on Cogniscore, Impact Connect, Ihsan
 
 ## Starting a new project
 
-Open a new Replit project and paste [STARTER-PROMPT.md](STARTER-PROMPT.md) as your first message to the agent. The agent copies the `template/` folder into the project and walks you through setup. It asks you for the things only you can do, like GitHub settings and secrets. A new project starts as *exploring*: only the Day 0 list, with the rest of the setup left until there's something to launch.
+Open a new Replit project and paste [STARTER-PROMPT.md](STARTER-PROMPT.md) as your first message to the agent. The agent copies the `template/` folder into the project and walks you through setup. It asks you for the things only you can do, like GitHub settings and secrets. A new project starts as *exploring*: the Day 0 list and the starter setup, with the before-launch list left until there's something to launch.
 
 ## Upgrading an existing project
 
@@ -65,7 +65,7 @@ template/
   playwright.config.ts     e2e against the built app, not the dev server
   e2e/                     the first journey test
   scripts/                 the design-system, bundle, external-write, lane and drift checks and
-                           their tests, a URL safety check, and the check that new tests fail before the fix
+                           their tests, a URL safety check, the version writer, and the check that new tests fail before the fix
 ```
 
 ## Projects so far

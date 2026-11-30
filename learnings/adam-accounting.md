@@ -19,11 +19,10 @@
 
 - **When:** Nov 2026
 - **Kind:** Went wrong
-- **Repeat of:** impact-connect lesson 7
 - **What happened:** an eager page registry sat behind an SSR conditional in a shared application module. Browser bundling retained initialisation side effects from those imports. Moving the registry into a separate server-only module removed that path from the browser entry.
 - **Impact:** initial browser JavaScript fell from about 428KB to 198KB uncompressed, without removing page content.
 - **Evidence:** commit `7e43d53`; `artifacts/adam-accounting/src/App.tsx`, `src/ssr-pages.ts` and the recorded build measurements. The regression script enforces an initial JavaScript budget and exercises direct loads and navigation. A conditional in source alone did not establish the emitted boundary.
-- **Home:** [the PLAYBOOK CI baseline, built import graphs](../PLAYBOOK.md#ci-baseline-pr-checksyml).
+- **Home:** [the PLAYBOOK CI baseline, built import graphs](../PLAYBOOK.md#ci-baseline-pr-checksyml), the same check as Impact Connect lesson 7.
 
 ## 3. Correct HTML did not establish correct file delivery
 
@@ -60,7 +59,7 @@
 - **What happened:** the sitemap stopped assigning modification dates to static pages and the blog listing where there was no reliable modification record. Article dates continued to come from editorial records.
 - **Impact:** undated pages no longer claimed a modification date without a supporting record.
 - **Evidence:** commit `b66996b`; `artifacts/adam-accounting/scripts/prerender.mjs`, the date-policy assertions in `scripts/regression-check.mjs` and `SEO-NOTES.md`. These establish how dates are generated, not that every article's facts are current.
-- **Home:** [PLAYBOOK rule 9](../PLAYBOOK.md#the-rules); the sitemap item in the SEO and GEO baseline links to it.
+- **Home:** [PLAYBOOK rule 9](../PLAYBOOK.md#the-rules); the sitemap item in the SEO and GEO baseline refers to it.
 
 ## 7. Filled form fields needed their own readability check
 

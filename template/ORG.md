@@ -21,7 +21,7 @@ Most changes never meet most of the company. A Fix involves the builder, CI and 
 
 `AGENTS.md` records the stage. The owner moves it.
 
-- **Exploring:** no real users yet. Do the Day 0 list and nothing more of the setup. Spikes (branches that are never merged) are fine. Write a journey's test once the journey exists. `DESIGN.md`, the live check and the rest of the before-launch list wait.
+- **Exploring:** no real users yet. Do the Day 0 list and the starter setup, and nothing from the before-launch list. Spikes (branches that are never merged) are fine. Write a journey's test once the journey exists. `DESIGN.md`, the live check and the rest of the before-launch list wait.
 - **Launched:** real people use it. The before-launch list is done, journeys and the live check are required, and the drift check runs daily.
 
 Lanes apply in both stages. A Bet is a Bet even with no users, because secrets, money and sent emails don't care whether you've launched.

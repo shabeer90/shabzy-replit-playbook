@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@<sha> # v4
         with:
-          fetch-depth: 0   # the base branch; the token is read-only and no PR code runs
+          fetch-depth: 0   # the base branch. Credentials are kept (read-only token) so the fetch below works on private repos; no PR code runs
       - uses: actions/setup-python@<sha> # v5
         with:
           python-version: '<version>'

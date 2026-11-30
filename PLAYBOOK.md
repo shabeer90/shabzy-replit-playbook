@@ -30,7 +30,7 @@ Process follows the door, not the size (rule 31). Jeff Bezos's 2015 letter to sh
 | Before merging | CI, and the owner reads the PR (at autonomy level 2, CI alone) | CI, one review, QA if it touches the app | the same |
 | Release | the release loop | the release loop | the release loop, behind a switch where there can be one, watched for an hour |
 
-A change is a one-way door if it moves money, sends something that can't be recalled, deletes or overwrites data, touches sign-in, secrets or personal data, publishes an indexed claim or changes URLs, can't be switched off within five minutes, wouldn't be noticed within the hour, or changes something others depend on. When unsure, it's one-way. The full test and each lane's steps are in the [`lane` skill](template/.agents/skills/lane/SKILL.md). [`config/lanes.json`](template/config/lanes.json) lists the paths that make a PR a Bet, and CI checks every PR against it, whoever wrote it.
+A change is a one-way door if it moves money, sends something that can't be recalled, deletes or overwrites data, touches sign-in, secrets or personal data, publishes an indexed claim or changes URLs, can't be switched off within five minutes, wouldn't be noticed within the hour, or changes something others depend on. When unsure, it's one-way. The full test and each lane's steps are in the [`lane` skill](template/.agents/skills/lane/SKILL.md). [`config/lanes.json`](template/config/lanes.json) lists the paths that make a PR a Bet, and CI checks every PR against it, whoever opened the PR.
 
 **Stages.** A project is *exploring* (no real users yet) or *launched* ([ORG.md](template/ORG.md#stages)). While exploring, do the Day 0 list and nothing more; the before-launch list waits until there's something to launch. Bets are Bets in both.
 
@@ -40,7 +40,7 @@ Rule numbers are permanent. New rules are added at the end. A rule that turns ou
 
 1. **GitHub is the source of truth. Replit publishes only from `main`.**
    Make every change on a branch and merge it through a pull request, whoever writes it (Claude Code or Replit Agent). Pull `main` in the Replit Shell, then publish (the `release` skill).
-   The build writes its commit to `version.txt` (`scripts/write_version.sh`), and a daily job (`live-drift.yml`) fails when the live site runs anything other than a clean commit on `main`. Branch protection can't do this: Replit publishes the workspace, not GitHub.
+   The build writes its commit to `version.txt` (`scripts/write_version.sh`), and a daily job (`live-drift.yml`, on once `SITE_URL` is set) fails when the live site runs anything other than a clean commit on `main`, or when a merge has waited more than a day to go live. Branch protection can't do this: Replit publishes the workspace, not GitHub.
    Was "Replit only runs and publishes" until Cogniscore showed Replit Agent building and pushing (2.8.0).
    *On Cogniscore:* Replit publishes from its own workspace copy, not from GitHub. The live site lagged `main` several times until someone ran `git pull origin main` in the Replit Shell and republished. A merged PR is not a deployed PR.
 
@@ -96,7 +96,7 @@ Rule numbers are permanent. New rules are added at the end. A rule that turns ou
 
     *On Cogniscore:* the colours lived in the Tailwind config, with no owner and no check. The rule is new from here.
 
-14. **Features and Bets are reviewed by an agent that didn't write them, with lenses chosen by what they touch.** One reviewer opens the security, data, design and words lenses whose paths the change wakes (`template/.agents/skills/review/`), and QA tests changes to the app. A Fix gets CI and the owner's read. The guard hook blocks `gh pr create` on a Feature or Bet until the review says `ship`.
+14. **Features and Bets are reviewed by an agent that didn't write them, with lenses chosen by what they touch.** One reviewer opens the security, data, design and words lenses whose paths the change wakes (`template/.agents/skills/review/`), and QA tests changes to the app. A Fix gets CI and the owner's read. The guard hook blocks `gh pr create` until `.reviews/<branch>.md` has a `Lane:` line and, on a Feature or Bet, `REVIEW: ship` (plus `QA: ship` when QA's paths are touched).
     Was "every change is reviewed by the agents who own that area" (seven of them) until 3.0.0. A panel of seven on a one-line fix is the one-size-fits-all process rule 31 exists to stop.
     *On Cogniscore:* the security audit, the SEO audits and the data retros each found real problems, but only when someone asked. Reviews still happen without anyone asking; they're sized to the change.
 
@@ -118,7 +118,7 @@ Rule numbers are permanent. New rules are added at the end. A rule that turns ou
     Was "read page content on the dev server" until Ihsan showed the production bundle can break where the dev server works.
     *On Ihsan:* different dependency versions split a shared hook from its provider in the production bundle, despite passing development checks. Replaying the served bundle with synthetic responses reproduced the blank page. Built-frontend regression checks verified the local fix, not a signed-in live release.
     *On Impact Connect:* a direct-execution guard in an imported logo validator ran its CLI exit path after bundling and stopped the server. Moving the CLI into a separate entry point removed that startup path; source-module checks alone missed it.
-    *On Personal Website:* Replit's dev workflow hid a hydration fallback that replaced prerendered content. The static artifact also had a blanket production rewrite alongside route-specific redirects; it was removed so the 404 catch-all could apply. The built-site trace showed the hydration issue, but live route status was not checked.
+    *On Personal Website:* Replit's dev workflow hid a hydration fallback that replaced prerendered content. The static artifact also had a blanket production rewrite alongside route-specific redirects; the rewrite was removed so the 404 catch-all could apply. The built-site trace showed the hydration issue, but live route status was not checked.
 
 18. **e2e tests never touch production or live data.** Keep mocked database-API tests (`e2e/support/mock-<db>.mjs`) for fast, credential-free checks. Add controlled non-production integration tests when real passwords, sessions, roles or database behaviour matter.
     - Use a confirmed non-production service and database, with owned synthetic accounts and records only. Never write real customer records, even in development.
@@ -144,7 +144,7 @@ Rule numbers are permanent. New rules are added at the end. A rule that turns ou
 
     *On Cogniscore:*
     - two workflows scraped the same pages every week for five months;
-    - the monitor went red nine Mondays in a row because a secret was missing, and before that fix it was green while sending nothing.
+    - the monitor went red nine Mondays in a row because a secret was missing, and before that it ran green while sending nothing.
 
     *On Impact Connect:* a storage helper returns `false` on failure, so awaiting it proved nothing unless the caller checked the result.
     *On Adam Accounting:* the contact route awaited the email SDK but ignored its returned error. It now checks the result and rejects unsaved enquiries when the provider fails. Provider acceptance still doesn't prove the email arrived.
@@ -154,7 +154,7 @@ Rule numbers are permanent. New rules are added at the end. A rule that turns ou
 
 22. **The live site is checked by a script, not by eye.** After every release, a script compares each sitemap page with what the database says it should show. A separate scheduled job checks production health. List the command under *Live check* in `AGENTS.md`. Image checks fetch each published image URL and decode the bytes; a file existing, or an HTTP 200, isn't proof.
     Was "compare pages with the database" until Impact Connect showed an image file can exist while its public URL serves the wrong thing.
-    *On Cogniscore:* `check_live_site.py` and `live-observables.yml`.
+    *On Cogniscore:* `check_live_site.py` did this after each release, and `live-observables.yml` checked health on a schedule.
     *On Impact Connect:* the logo validator checked that files existed, not what the published image URLs returned, so it couldn't confirm the live site had no broken logos.
 
 23. **Every project runs as a small AI company, and most changes meet only part of it.** The owner is the board and the main session is the CEO. Specialists own one job each and wake only when a change needs them (`template/ORG.md`). No two agents do the same check.
@@ -173,7 +173,7 @@ Rule numbers are permanent. New rules are added at the end. A rule that turns ou
     Was "before any component exists" until 3.0.0. An approved design direction before you know the idea works is effort in the wrong place.
 
 29. **No PRD, no feature: the project is not a feature factory.**
-    - `docs/ROADMAP.md` is the only list of what gets built, with at most three items under **Now**. Every other idea, including Replit Agent's suggestions, is parked with its source and date.
+    - `docs/ROADMAP.md` is the only list of what gets built, with at most three items under **Now**. **Next** holds what the owner has agreed to do after them. Every other idea, including Replit Agent's suggestions, is parked with its source and date.
     - A Feature needs a one-page PRD the owner approved. A Bet needs the full PRD, with an **Undo**, reviewed before the owner approves it. A Fix needs none.
     - CI (`scripts/check_lane.py`) fails a Feature or Bet PR that doesn't link an approved PRD, whoever opened it. CI can't tell who wrote `Status: approved`: a PRD added in the same PR is approved by the owner's merge, so the owner reads it first.
 
@@ -188,7 +188,7 @@ Rule numbers are permanent. New rules are added at the end. A rule that turns ou
 
     A feature that works on its own but breaks the journey is a failed feature.
 
-31. **Process follows the door, not the size.** Every change is a Fix, a Feature or a Bet ([How much process a change gets](#how-much-process-a-change-gets)). A one-way door is a Bet however small. A two-way door takes the light path however big, split into small PRs. Signals only raise a lane: CI makes any PR that touches a path in `config/lanes.json` a Bet, and a Fix that adds more lines than the limit a Feature (deletions don't count).
+31. **Process follows the door, not the size.** Every change is a Fix, a Feature or a Bet ([How much process a change gets](#how-much-process-a-change-gets)). A one-way door is a Bet however small. A two-way door takes the light path however big, split into small PRs. Signals only raise a lane: CI makes any PR that touches a path in `config/lanes.json` a Bet, and a Fix that adds more lines than the limit has to become a Feature (deletions, lockfiles and snapshots don't count).
     From Bezos's 2015 letter to shareholders, and Matt Pocock's `/pr` skill, which puts the door and the blast radius in every PR. The rule is new from here.
 
 ## What enforces each rule
@@ -199,7 +199,7 @@ Replit Agent does most of the building, and Claude Code is optional. So every ru
 |---|---|---|---|
 | 1. GitHub | Free on a public repo. A private repo needs GitHub Pro (about $4 a month) for branch protection **(check current docs)**. | `main` protected: PRs required, no force pushes, `pr-checks`, `pr-e2e` and `pr-lane` required. CI: the secret scan, types, tests, the red-then-green gate, the day-one checks and the lane check. The daily live-drift check. | Everyone: Replit Agent, Claude Code, people |
 | 2. Replit, paid | A paid Replit plan | Replit's security scan, which can block publishing above a severity you set on team plans **(check current docs)**. Agent Skills in `.agents/skills/`, which guide but don't enforce. | Replit Agent |
-| 3. Claude Code | A Claude subscription | The guard hook: secrets in files, pushes to `main`, the blocked scripts, a Feature or Bet PR without review ([what it blocks](template/.claude/hooks/README.md)). Reviews by agents that didn't build the change. | Claude Code only |
+| 3. Claude Code | A Claude subscription | The guard hook: secrets in files, pushes to `main`, force pushes, `--no-verify`, the blocked scripts, any PR without a lane, and a Feature or Bet PR without review ([what it blocks](template/.claude/hooks/README.md)). Reviews by agents that didn't build the change. | Claude Code only |
 
 Some things look like rails and aren't:
 - `replit.md`, `AGENTS.md` and skills are guidance. Replit's docs say strict requirements in custom instructions "aren't guaranteed". Telling Agent to freeze the code doesn't stop it.
@@ -207,7 +207,7 @@ Some things look like rails and aren't:
 - Secret push protection isn't offered on private repos for personal accounts **(check current docs)**, so the CI secret scan is the floor there.
 - Whether a git hook runs when Replit Agent commits is untested ([modules/replit-platform.md](modules/replit-platform.md)). Don't count on one.
 
-Without Claude Code, a Feature's or Bet's review is a new Replit Agent chat with the `review` skill, which shares the builder's blind spots, or the owner reading the diff with that skill open. The PR says which.
+Without Claude Code, a Feature's or Bet's review is a new Replit Agent chat with the `review` skill (the chat shares the builder's blind spots), or the owner reading the diff with that skill open. The PR says which.
 
 ## How the company works
 
@@ -219,12 +219,12 @@ Without Claude Code, a Feature's or Bet's review is a new Replit Agent chat with
 - [ ] **Import the repo into Replit.** Whoever writes code (Replit Agent, Claude Code, or both) works through branches and PRs.
 - [ ] **Store secrets only in Replit's Secrets tool** and in GitHub Actions secrets **(check current docs for how Replit splits workspace and deployment secrets)**. Write down which key lives where, without the values.
 - [ ] **Turn on GitHub secret scanning and push protection** where the plan offers them **(check current docs)**. The CI secret scan runs either way.
-- [ ] **Commit a `.gitignore`.** It covers `.env*` (including `.env.production`), `.venv`, `node_modules`, `.next*`, `.reviews/`, logs and local tool folders.
+- [ ] **Commit a `.gitignore`.** It covers `.env*` (including `.env.production`), `.venv`, `node_modules`, `.next*`, `.reviews/`, logs and test output.
 - [ ] **Commit `CLAUDE.md` / `AGENTS.md`** with the project rules (template in `template/`).
 - [ ] **Choose the stack and pin it.**
   - Node and Python versions go in `.replit` modules and in CI.
   - Commit one lockfile.
-  - Pin Python versions; add hashes if you can.
+  - Pin Python dependencies; add hashes if you can.
 - [ ] **Separate test and live environments.** Use a second Supabase project, or at least a separate schema, so agents and tests never write live data.
 - [ ] **Set the stage** in `AGENTS.md`: exploring, unless real people already use it.
 
@@ -261,13 +261,13 @@ GLOSSARY.md             the project's words
 
 | Area | Minimum |
 |---|---|
-| Secrets | Only in Replit Secrets and GitHub secrets. A secret-scan in CI. A server-only key never gets a `NEXT_PUBLIC_` prefix. |
+| Secrets | Only in Replit Secrets and GitHub secrets. A secret scan in CI. A server-only key never gets a `NEXT_PUBLIC_` prefix. |
 | Admin and sign-in | See [modules/database.md](modules/database.md#admin-and-sign-in). |
 | Writes from the public | Size caps, a rate limit (not keyed only on the first `X-Forwarded-For` entry), the anon key or a narrow RPC. Never the service role unchecked. |
 | Rendering | No `dangerouslySetInnerHTML` without sanitising. JSON-LD through one helper that escapes `<`. Outbound links allowlisted to http(s). |
 | Fetching URLs from data | An SSRF guard: block private IPs, re-check every redirect, pin DNS. |
 | Headers | HSTS and a CSP on public pages. Don't trust `X-Forwarded-Host`; pin the site URL. |
-| CI | Actions pinned to a SHA. No `pull_request_target`, except a check like `pr-lane.yml` that never checks out, installs or runs the PR's code. `workflow_dispatch` inputs passed via `env:`, never `${{ }}` inside `run:`. `persist-credentials: false`. Tokens with write access kept in protected environments. |
+| CI | Actions pinned to a SHA. No `pull_request_target`, except a check like `pr-lane.yml` that never checks out, installs or runs the PR's code. `workflow_dispatch` inputs passed via `env:`, never `${{ }}` inside `run:`. `persist-credentials: false`, except in `pr-lane.yml`, whose read-only token fetches the PR. Tokens with write access kept in protected environments. |
 | Supply chain | A lockfile with integrity hashes. Nothing installed unpinned at runtime (`npx x@latest`). Review what Replit's `postMerge` script runs. After a dependency fix, check what actually got installed and re-run the audit. A more specific pnpm override can beat a broad one, so editing `package.json` doesn't prove the fix. |
 | LLM | Model output is data. Validate it against the source before publishing, and add a human approval step for anything public. |
 
@@ -276,17 +276,19 @@ GLOSSARY.md             the project's words
 ## CI baseline (`pr-checks.yml`)
 
 1. Install from the lockfile.
-2. Type check (`tsc --noEmit`).
-3. Unit tests (`pytest`; add `node --test` if the project has Node unit tests).
-4. Build.
-5. New tests must fail on the base commit (rule 16).
-6. e2e (Playwright) against the built app, using the test modes and safeguards in [rule 18](#the-rules).
-7. The day-one checks from `template/`, each written after the same mistake reached more than one project:
+2. Secret scan (`git grep` for known key patterns).
+3. Type check (`tsc --noEmit`).
+4. Design system (`scripts/check_design_system.py`, rule 13).
+5. Unit tests (`pytest`; add `node --test` if the project has Node unit tests).
+6. Build.
+7. New tests must fail on the base commit (rule 16).
+8. e2e (Playwright) against the built app, using the test modes and safeguards in [rule 18](#the-rules).
+9. The day-one checks from `template/`, each written after the same mistake reached more than one project:
    - **e2e on the built app:** `playwright.config.ts` serves the production output, and `scripts/test_release_guards.py` fails if it points at a dev server (rule 17);
    - **bundle:** `scripts/check_bundle.py` fails when a public entry statically imports private code or goes over the JavaScript budget in `config/bundle.json` (Vite; other frameworks swap in their own check);
    - **external writes:** `scripts/check_external_writes.py` fails when a known provider write isn't wrapped in `checked()` from `lib/checked.ts` (rule 20). Add the project's providers to its list.
-8. **The lane check** (`pr-lane.yml`, `scripts/check_lane.py`): the PR's Lane, Door, Blast radius and PRD lines fit what it changes (rule 31). It's a separate workflow so editing the description re-runs it, and it's required on `main`. It runs on `pull_request_target`, from the base branch, so a PR can't edit the check it's judged by; it reads the PR's files as data and must never run them.
-9. Turn on Auto-fix or a CI monitor on every PR. Don't auto-merge unless the project's autonomy level allows it (`template/ORG.md`).
+10. **The lane check** (`pr-lane.yml`, `scripts/check_lane.py`): the PR's Lane, Door, Blast radius and PRD lines fit what it changes (rule 31). It's a separate workflow so editing the description re-runs it, and it's required on `main`. It runs on `pull_request_target`, from the base branch, so a PR can't edit the check it's judged by; it reads the PR's files as data and must never run them.
+11. Turn on Auto-fix or a CI monitor on every PR. Don't auto-merge unless the project's autonomy level allows it (`template/ORG.md`).
 
 For apps with split routes, check the built manifest's transitive static imports. Private routes must stay out of the public entry graph, and protected screens out of the login graph. Server-only page registries must stay out of the browser graph; an SSR conditional in the source doesn't prove the imports' side effects are gone. Set a JavaScript size budget for the project and fail the check when the built JavaScript exceeds it. Deferring code is not access control; private APIs still need authentication.
 
@@ -315,7 +317,7 @@ Scheduled jobs (scrape, monitor, reports, and `live-drift.yml` from the template
 
 ## Release loop on Replit
 
-The steps are in the [`release` skill](template/.agents/skills/release/SKILL.md): publish only from a clean, up-to-date `main`, run the live check and the journeys, and watch a Bet for its first hour. Replit publishes the workspace, so anything uncommitted there goes live too, and the daily drift check (rule 1) is what catches it.
+The steps are in the [`release` skill](template/.agents/skills/release/SKILL.md): publish only from a clean, up-to-date `main`, run the live check and the journeys, and watch a Bet for its first hour. Replit publishes the workspace, so anything uncommitted there goes live too. The daily drift check (rule 1) catches edits to tracked files, but not new files nobody committed, so run `git status --short` before publishing.
 
 ## Working with the owner
 
@@ -326,7 +328,7 @@ How the agents should work with you, on any project:
 - **Open the thing before describing it.** "I haven't checked" beats a confident guess.
 - **Diagnoses:** Symptom / Cause / Evidence / Ruled out / Confidence, with each claim labelled Verified or Inferred. When the owner pushes back, re-check from scratch.
 - **Reports in plain English:** what changed, how it was checked, what wasn't checked, what the owner must do.
-- **Memory:** project facts an agent must not relearn go in `.agents/memory/<topic>.md` (one fact per file, with **Why** and **How to apply**), indexed in `.agents/memory/MEMORY.md`. Cogniscore's most valuable were the port map, Replit quirks, "verifying a fix", and the agents' cost notes.
+- **Memory:** project facts an agent must not relearn go in `.agents/memory/<topic>.md` (one topic per file, with **Why** and **How to apply**), indexed in `.agents/memory/MEMORY.md`. Cogniscore's most valuable were the port map, Replit quirks, "verifying a fix", and the agents' cost notes.
 - **Words:** keep a `GLOSSARY.md` of domain terms so every agent and page uses the same words.
 - **Retros** after each batch, from `docs/retro-template.md`. Anything another project should know goes to this playbook.
 
