@@ -20,4 +20,4 @@ The guard hook in `.claude/hooks/` doesn't run for you, and nothing in this file
 
 ## Publishing
 
-Follow the `release` skill: publish only from a clean, up-to-date `main`, after the PR is merged. Never publish from a branch or with uncommitted changes in the workspace; the live-drift check will flag it.
+Follow the `release` skill: publish only from a clean, up-to-date `main`, after the PR is merged. Never publish from a branch or with uncommitted changes in the workspace. The live-drift check flags edited files but not new ones nobody committed, so `git status --short` must print nothing before you publish.

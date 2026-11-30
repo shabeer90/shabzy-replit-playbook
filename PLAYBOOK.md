@@ -40,7 +40,7 @@ Rule numbers are permanent. New rules are added at the end. A rule that turns ou
 
 1. **GitHub is the source of truth. Replit publishes only from `main`.**
    Make every change on a branch and merge it through a pull request, whoever writes it (Claude Code or Replit Agent). Pull `main` in the Replit Shell, then publish (the `release` skill).
-   The build writes its commit to `version.txt` (`scripts/write_version.sh`), and a daily job (`live-drift.yml`, on once `SITE_URL` is set) fails when the live site runs anything other than a clean commit on `main`, or when a merge has waited more than a day to go live. Branch protection can't do this: Replit publishes the workspace, not GitHub.
+   The build writes its commit to `version.txt` (`scripts/write_version.sh`), and a daily job (`live-drift.yml`, on once `SITE_URL` is set) fails when the live site runs a commit that isn't on `main` or has edited tracked files, or when a merge has waited more than a day to go live. Branch protection can't do this: Replit publishes the workspace, not GitHub.
    Was "Replit only runs and publishes" until Cogniscore showed Replit Agent building and pushing (2.8.0).
    *On Cogniscore:* Replit publishes from its own workspace copy, not from GitHub. The live site lagged `main` several times until someone ran `git pull origin main` in the Replit Shell and republished. A merged PR is not a deployed PR.
 

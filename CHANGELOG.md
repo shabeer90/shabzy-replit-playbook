@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.0.3 (30 Nov 2026)
+
+Third proofread of 3.0. Three places overstated or misplaced something:
+- `replit.md` said the live-drift check would flag any uncommitted change; it misses new files, so it now asks for an empty `git status --short` before publishing, as the `release` skill does.
+- Rule 1 said the drift check catches anything but a clean commit on `main`; it now says what it does catch: a commit not on `main`, or edited tracked files.
+- `AGENTS.md` pointed at `ORG.md` for the autonomy level, which `AGENTS.md` itself records.
+
 ## 3.0.2 (30 Nov 2026)
 
 Second proofread of 3.0.
