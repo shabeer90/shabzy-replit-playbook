@@ -7,11 +7,11 @@
 #
 #   scripts/assert_new_tests_fail_on_base.sh <base-ref>
 #
-# Covers Playwright specs (whole files) and pytest tests (the individual functions the diff
+# Covers Playwright specs (whole files) and pytest tests in scripts/test_*.py (the individual functions the diff
 # ADDS). Pytest is checked per function on purpose: changing a shared fixture makes the old
 # tests fail on base too, and counting those as red would wave anything through.
 #
-# Exit 0: every new test failed on base, so it is measuring the change.
+# Exit 0: every new test failed on base, so it is measuring the change, or there was nothing to check (said in the output).
 # Exit 1: one passed on base (proves nothing), or never ran (proves nothing either).
 set -uo pipefail
 

@@ -12,10 +12,10 @@ The guard hook in `.claude/hooks/` doesn't run for you, and nothing in this file
 
 1. Pick the lane with the `lane` skill. If it's a Feature or Bet with no approved PRD, stop and tell the owner.
 2. Start on a new branch from an up-to-date `main`. Never commit or push to `main`.
-3. Before you push, run the same checks CI runs (`.github/workflows/pr-checks.yml`): the secrets scan, types, `python scripts/check_design_system.py`, tests, `pnpm build`, the bundle check, `scripts/assert_new_tests_fail_on_base.sh origin/main`, and the Playwright journeys against the built app. Fix what fails; don't skip or weaken a check to get green.
+3. Before you push, run the same checks CI runs (`.github/workflows/pr-checks.yml`): the secrets scan, types, `python scripts/check_design_system.py`, tests, `pnpm build`, the bundle check, `bash scripts/assert_new_tests_fail_on_base.sh origin/main`, and the Playwright journeys against the built app. Fix what fails; don't skip or weaken a check to get green.
 4. Never put a secret in a file. Secrets live in Replit's Secrets tool.
 5. Open a pull request whose description starts with the `lane` skill's four header lines, then what you changed and what you ran. For a Feature or Bet, add "Built by Replit Agent. Review not run yet."
-6. Don't review your own branch, and don't write `.reviews/`. Don't merge; the owner merges once CI passes and, for a Feature or Bet, the review says ship.
+6. Don't review your own branch, and don't write `.reviews/`. Don't merge, unless it's a Fix and the autonomy level in `AGENTS.md` is 2 or higher. Otherwise the owner merges once CI passes and, for a Feature or Bet, the review says ship.
 7. For changes after review, push more commits to the same branch. Don't open a second PR.
 
 ## Publishing

@@ -90,7 +90,7 @@
 ## 10. Unused Replit services
 
 - **Kind:** Held back
-- **Home:** [the PLAYBOOK release loop](../PLAYBOOK.md#release-loop-on-replit). Details follow once it's fixed in Cogniscore.
+- **Home:** [the PLAYBOOK before-launch list](../PLAYBOOK.md#before-launch). Details follow once it's fixed in Cogniscore.
 
 ## 11. Evidence files drove every data write
 

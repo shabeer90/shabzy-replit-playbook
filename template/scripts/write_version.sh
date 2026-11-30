@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Writes the commit this build came from to a public file, so the drift check (scripts/check_live_drift.py)
 # can compare the live site with main (PLAYBOOK rule 1). Run it first in the build script, for example
-#   "build": "scripts/write_version.sh public/version.txt && next build"
+#   "build": "bash scripts/write_version.sh public/version.txt && next build"
 # Replit publishes the workspace, not GitHub, so without this nothing tells you the live site is running
 # code that never went through a PR. A new file that was never committed isn't flagged; edited tracked files are.
 set -u

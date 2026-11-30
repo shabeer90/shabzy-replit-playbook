@@ -8,7 +8,7 @@
 - anything listed in `blocked-commands.txt`;
 - `gh pr create` until `.reviews/<branch>.md` (`/` in the branch name becomes `-`) has a `Lane:` line and, for a Feature or Bet, `REVIEW: ship`, plus `QA: ship` when the branch touches QA's paths in `.agents/skills/review/lenses.txt`. A Fix opens without reviews.
 
-Hooks bind Claude Code only. Everything else rests on GitHub: branch protection with the `pr-checks`, `pr-e2e` and `pr-lane` checks required, and secret scanning (PLAYBOOK, "What enforces each rule"). The lane and PRD are checked there, in CI, for every author, so the hook doesn't repeat them.
+Hooks bind Claude Code only. Everything else rests on GitHub: branch protection with the `pr-checks`, `pr-e2e` and `pr-lane` checks required, and secret scanning (PLAYBOOK, "What enforces each rule"). The lane and PRD are checked there, in CI, for every author, so the hook checks only that a `Lane:` line exists.
 
 ## Check it works
 
@@ -19,7 +19,7 @@ echo '{"tool_name":"Bash","tool_input":{"command":"git push origin main"}}' | py
 ```
 
 ```bash
-echo '{"tool_name":"Write","tool_input":{"file_path":".replit","content":"KEY=ghp_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}}' | python3 .claude/hooks/guard.py; echo "exit $?"
+python3 -c 'import json;print(json.dumps({"tool_name":"Write","tool_input":{"file_path":".replit","content":"KEY=ghp_"+"a"*36}}))' | python3 .claude/hooks/guard.py; echo "exit $?"
 ```
 
 ```bash
