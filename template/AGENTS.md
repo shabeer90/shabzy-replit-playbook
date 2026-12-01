@@ -14,6 +14,7 @@ Playbook: https://github.com/shabeer90/shabzy-replit-playbook, version `<x.y.z>`
 - **Read-only checks before any live write.**
 - **Smallest complete change** (the ponytail skill): reuse what exists, reach every caller, and add no features nobody asked for. End each change with what was skipped and the risk.
 - **Every bug fix gets a test** whose docstring says what happened, when, and why the rule exists.
+- **Never edit or delete a test to get green.** If a test looks wrong, stop and tell the owner why.
 - **SEO wins trade-offs** on public pages.
 - **Write like a person.** Plain English, specific, no AI tells. That applies to reports to the owner too.
 
