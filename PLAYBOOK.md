@@ -302,6 +302,8 @@ For apps with split routes, check the built manifest's transitive static imports
 
 Scheduled jobs (scrape, monitor, reports, and `live-drift.yml` from the template) go in their own workflows. They get the least permission they need and only the secrets they use.
 
+If the product calls a model, add a weekly eval against production: a fixed set of inputs with answers code can check, failing when the score drops below a bar set in advance. A provider's model update, or a prompt edit, then shows up as a red run instead of a user complaint. Keep a few inputs that need no model call or no tool, so the eval also catches over-eager use. *Borrowed from panaversity/learn-ai-native-startup; not yet tried on a project.*
+
 ## Writing and design quality
 
 **Writing (every project).** The test is whether a busy person would read it once and understand it.

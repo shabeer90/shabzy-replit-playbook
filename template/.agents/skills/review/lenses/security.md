@@ -13,6 +13,7 @@ Look for **real trust-boundary failures**: who could do what they shouldn't, and
   - SQL is parameterised.
 - **Database access:** anon or public access is limited to the rows and columns the page needs; the service role is never used on a public path without size and rate limits.
 - **Server-side fetches** of URLs from data or users: SSRF guard, no private IPs, redirects re-checked.
+- **Confirmations the model can fake:** an irreversible action (send, charge, delete, publish) is confirmed by the person outside the model: a signed link, a form the app renders, or a button. A confirmation code returned in a tool result and sent back in chat isn't one, because the model can read it and send it back itself.
 - **Cost and abuse:** public endpoints that write, send email, or call an LLM are rate-limited and size-capped.
 - **CI and dependencies:** new workflows pin actions to a SHA, inputs go through `env:`, permissions are least-privilege. New dependencies are needed and pinned.
 - **Headers** on public pages: HSTS and CSP don't regress.

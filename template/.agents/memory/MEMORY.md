@@ -4,6 +4,8 @@ Facts an agent must not have to relearn on this project. Keep one topic per file
 
 Each file says the fact, then **Why:** (what happened) and **How to apply:** (what to do next time).
 
+Agents propose a new memory, or a change to one, in their report; it goes in once the owner agrees. A wrong memory is followed every session, so it's worse than none.
+
 Good topics:
 - the port map;
 - platform quirks (Replit, Playwright, the build);

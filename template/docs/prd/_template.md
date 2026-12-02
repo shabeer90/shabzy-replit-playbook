@@ -13,6 +13,8 @@ Step by step, from where the user starts to where they're done. Add it, or the c
 
 ## How we'll know
 One line: the number or observable that tells us it worked, and where to look.
+One line: the result that would make us stop, roll back or rethink.
+Write both before building starts, and don't change them once it has.
 
 ## Acceptance criteria
 1. <checkable by a tester, including edge cases, errors and phone width>

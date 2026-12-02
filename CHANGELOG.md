@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.1.0 (1 Dec 2026)
+
+Six ideas borrowed from panaversity/learn-ai-native-startup, an AI-native founders course. None has been tried on one of my projects yet, so each is marked as borrowed where it lives, and none is a rule. Nothing an existing project must adopt.
+- **Tests stay as they are:** `AGENTS.md` says never edit or delete a test to get green; a test that looks wrong goes to the owner.
+- **The PRD's How we'll know** now also names the result that would make us stop, and both are written before building and not moved after.
+- **Memory is proposed, not written:** agents propose a memory in their report and it goes in once the owner agrees (`.agents/memory/MEMORY.md`).
+- **Database module:** a `docs/stores.md` of every place user data lives and how it's deleted, and an origin (observed, confirmed, reported, inferred) on every fact the app publishes or acts on.
+- **A weekly production eval** for products that call a model (PLAYBOOK, after the CI baseline).
+- **Security lens:** a confirmation the model can read and resend isn't a confirmation. The course's own fallback does exactly this.
+
 ## 3.0.3 (30 Nov 2026)
 
 Third proofread of 3.0. Three places overstated or misplaced something:
