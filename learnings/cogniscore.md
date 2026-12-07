@@ -214,3 +214,12 @@
 
 - **Kind:** Held back
 - **Home:** [PLAYBOOK rule 5](../PLAYBOOK.md#the-rules).
+
+## 25. A skill every project uses lived only on the owner's machine
+
+- **When:** Nov 2026
+- **Kind:** Worked
+- **What happened:** the template's `AGENTS.md` and `CLAUDE.md` tell agents to use the ponytail skill, but the template didn't ship it, and SKILLS.md listed it as a local copy. On 21 Nov Replit Agent copied it into the project's `.agents/skills/ponytail` with its MIT licence, so Replit Agent sessions had it as well as Claude Code.
+- **Impact:** this project had the skill in the repo. A new project started from the template would have had instructions pointing at a skill that wasn't there, unless someone copied it in by hand.
+- **Evidence:** Cogniscore commit `73d709c`, by Replit Agent. Its `SKILL.md` matches `skills/ponytail/SKILL.md` in DietrichGebert/ponytail on `main` as of 7 Dec 2026. Whether agents on other projects worked without it wasn't checked.
+- **Home:** [`template/.agents/skills/ponytail`](../template/.agents/skills/ponytail/SKILL.md), and its row in [SKILLS.md](../SKILLS.md).

@@ -6,7 +6,7 @@ Read it all once, when you set a project up. After that, nobody reads it before 
 
 - **Start a project:** [STARTER-PROMPT.md](STARTER-PROMPT.md).
 - **Files:** in [`template/`](template/), including [ORG.md](template/ORG.md), which defines how the AI company is organised.
-- **Project skills,** which Replit Agent and Claude Code both load: [`lane`](template/.agents/skills/lane/SKILL.md), [`review`](template/.agents/skills/review/SKILL.md) and [`release`](template/.agents/skills/release/SKILL.md).
+- **Project skills,** which Replit Agent and Claude Code both load: [`lane`](template/.agents/skills/lane/SKILL.md), [`review`](template/.agents/skills/review/SKILL.md) and [`release`](template/.agents/skills/release/SKILL.md), plus the [`ponytail`](template/.agents/skills/ponytail/SKILL.md) coding skill.
 - **Skills:** [SKILLS.md](SKILLS.md).
 - **Modules:** read the ones that fit the project.
   - [modules/public-site.md](modules/public-site.md): SEO and GEO launch baseline, and growth;
@@ -240,7 +240,7 @@ evidence/               saved source files for every published fact (if a conten
 config/                 allowlists (image hosts etc.) and lanes.json, read by code, tests and CI
 .github/workflows/      pr-checks.yml, pr-lane.yml, live-drift.yml; other scheduled jobs later
 .claude/                agents, hooks, settings.json, and a skills link to .agents/skills
-.agents/skills/         lane, review (with its lenses) and release
+.agents/skills/         lane, review (with its lenses), release and ponytail
 playwright.config.ts    e2e against the built app
 AGENTS.md, CLAUDE.md    rules for agents
 ORG.md                  who owns what

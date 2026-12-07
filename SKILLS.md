@@ -58,7 +58,7 @@ Replit's docs: [App Testing](https://docs.replit.com/features/agent/app-testing)
 |---|---|---|---|
 | find-skills | vercel-labs/skills | CEO | Finding an existing skill before a new kind of task (see above) |
 | skill-creator | anthropics/skills | CEO | Writing a project skill when nothing fits |
-| ponytail | local copy; record the source when installing | the builder | The smallest change that fully solves the task |
+| ponytail | DietrichGebert/ponytail (MIT); ships in `template/.agents/skills/ponytail` | the builder | The smallest change that fully solves the task |
 | caveman | juliusbrussee/caveman (core `caveman` skill only, pinned to a commit) | CEO, in chat | Shorter chat replies: answer first, no padding, code and errors exact. Written work (code, docs, commits, PRs, memory) stays in plain prose. Switch on with `/caveman`, off with `normal mode`. |
 | humanizer | blader/humanizer | the words lens, and anyone writing for a person | Rewriting text so it reads like a person wrote it, with no AI tells |
 | codebase-design | mattpocock/skills | reviewer | Module and interface design |

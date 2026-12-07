@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.2.0 (7 Dec 2026)
+
+- **The ponytail skill ships in the template** (`template/.agents/skills/ponytail`, with its MIT licence). `AGENTS.md` and `CLAUDE.md` already told every agent to use it, but it only existed as a local copy on the owner's machine. The copy is the one Replit Agent added to Cogniscore, which matches DietrichGebert/ponytail's `skills/ponytail/SKILL.md` on 7 Dec 2026 (Cogniscore lesson 25).
+- **To upgrade:** copy `.agents/skills/ponytail/` into the project if it isn't there. Nothing else changes.
+
 ## 3.1.0 (1 Dec 2026)
 
 Six ideas borrowed from panaversity/learn-ai-native-startup, an AI-native founders course. None has been tried on one of my projects yet, so each is marked as borrowed where it lives, and none is a rule. Nothing an existing project must adopt.

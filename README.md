@@ -22,7 +22,7 @@ Paste [CONTRIBUTE-PROMPT.md](CONTRIBUTE-PROMPT.md) into the project. The agent f
 - **[modules/](modules/):** what only some projects need: public sites (SEO, GEO, growth), databases and sign-in, and Replit platform notes. The `lane` skill says when a change needs one.
 - **[template/ORG.md](template/ORG.md):** who does what. I'm the board, the main session is the CEO, and specialists wake only when a change needs them. It also covers the stages, the autonomy ladder and how to keep token use down.
 - **[SKILLS.md](SKILLS.md):** the skills the agents use, what each one is for, and how to check a new one before installing it.
-- **[template/](template/):** the files every project starts with: agent instructions, three project skills (lane, review, release), CI that checks every PR's lane, a daily check that the live site runs `main`, a Claude Code hook that blocks risky actions, and starter files for design and product planning.
+- **[template/](template/):** the files every project starts with: agent instructions, three project skills (lane, review, release) and the ponytail coding skill, CI that checks every PR's lane, a daily check that the live site runs `main`, a Claude Code hook that blocks risky actions, and starter files for design and product planning.
 - **[learnings/](learnings/):** one file per project, all in the same format ([`_template.md`](learnings/_template.md)).
 - **[CONTRIBUTING.md](CONTRIBUTING.md):** where each kind of change goes, so the playbook doesn't end up saying the same thing twice in different words.
 - **[CHANGELOG.md](CHANGELOG.md):** what changed, and when.
@@ -45,7 +45,7 @@ template/
   ORG.md                   who owns what
   .gitignore               keeps secrets, builds and review notes out of git
   GLOSSARY.md              the project's words, defined once
-  .agents/skills/          lane (how much process), review (one reviewer, with lenses by path), release
+  .agents/skills/          lane (how much process), review (one reviewer, with lenses by path), release, ponytail (the smallest change)
   .claude/agents/          the product, design and data leads, the reviewer and QA
   .claude/settings.json    turns the guard hook on for Claude Code
   .claude/hooks/           the guard (stops secrets, pushes to main, and Feature or Bet PRs nobody has reviewed),
