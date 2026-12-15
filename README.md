@@ -73,5 +73,5 @@ template/
 - **Cogniscore** ([cogniscore.co.uk](https://cogniscore.co.uk)), May to November 2026: [learnings/cogniscore.md](learnings/cogniscore.md).
 - **Ihsan**, November 2026: [learnings/ihsan.md](learnings/ihsan.md).
 - **Impact Connect**, February to November 2026: [learnings/impact-connect.md](learnings/impact-connect.md).
-- **Personal Website**, June to November 2026: [learnings/personal-website.md](learnings/personal-website.md).
+- **Personal Website**, June to December 2026: [learnings/personal-website.md](learnings/personal-website.md).
 - **Adam Accounting**, May to November 2026: [learnings/adam-accounting.md](learnings/adam-accounting.md).

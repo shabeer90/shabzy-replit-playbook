@@ -16,7 +16,7 @@ Replit publishes whatever is in the workspace, not what's on GitHub. A merged PR
    Run `pnpm install` too if the lockfile changed. `git status --short` must print nothing. Anything it lists would be published without review: put it through a PR, or discard it.
 2. **Publish or redeploy.** Do it after **any** site code or `next.config` change; ISR pages don't pick up config changes on their own.
 3. **Check the live site** with the *Live check* command in `AGENTS.md` (rule 22), then run the journeys in `docs/JOURNEYS.md` against it (rule 30).
-   - For static artifacts, check `.replit-artifact/artifact.toml` and `public/_redirects` together, and test a known route and an unknown path over HTTP.
+   - For Replit static deployments, don't assume `_redirects` or other static-host files are applied; verify the live HTTP status. Replit's [static deployment configuration](https://docs.replit.com/features/deployment-customization/static-deployments-advanced) uses deployment rewrites that keep the original URL, not HTTP 301s.
    - If the Replit dev workflow renders client-only pages but the published artifact is prerendered, test hydration in a browser against the built artifact too.
 4. **Bets:** for the first hour, watch what the PRD's **How we'd notice** names. If it goes wrong, use the **Undo**, then tell the owner.
 5. **Record it.** Move the PRD to **Shipped** in `docs/ROADMAP.md`. After a batch, write the retro from `docs/retro-template.md`.
