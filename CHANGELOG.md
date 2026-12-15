@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.3.1 (15 Dec 2026)
+
+- Corrects the Personal Website routing lesson and release-skill guidance: removing a broad artifact rewrite did not establish live redirect behaviour. Replit deployment rewrites keep the URL and are not HTTP 301 redirects.
+- No new requirements; verify the live host when redirects matter.
+
 ## 3.3.0 (15 Dec 2026)
 
 - **What to do after launch, for SEO** (`modules/public-site.md`): the order of work (indexed, then clicked, then more of what ranks, then head terms), a weekly Search Console report, the indexing checks, Search Console housekeeping, titles, what not to do, and image costs. From Cogniscore lessons 26 to 32.

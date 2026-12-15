@@ -3,8 +3,8 @@
 - **What it is:** a public portfolio built and deployed as a Replit static artifact.
 - **Stack:** React, TypeScript, Vite, Tailwind CSS and static prerendering.
 - **Where it runs:** Replit.
-- **Dates:** June to November 2026.
-- **Evidence:** local source, Git history and a browser trace against the built artifact; live deployment behaviour was not verified.
+- **Dates:** June to December 2026.
+- **Evidence:** local source, Git history and a browser trace against the built artifact. Source PR #1 also records a live-host redirect check; other deployment behaviour remains unverified.
 
 ## 1. Replit's dev workflow can hide hydration failures
 
@@ -16,11 +16,11 @@
 - **Evidence:** commit `1b5b42c`; `src/entry-server.tsx` and `src/main.tsx`. A browser trace against the built site showed the mismatch and layout shift; it does not establish that the reviewed change was deployed live.
 - **Home:** [PLAYBOOK rule 17](../PLAYBOOK.md#the-rules), and the hydration check in the [`release` skill](../template/.agents/skills/release/SKILL.md).
 
-## 2. Check Replit artifact rewrites against app redirects
+## 2. Verify Replit redirects on the live host
 
-- **When:** Jun to Sep 2026
+- **When:** Jun–Dec 2026
 - **Kind:** Went wrong
-- **What happened:** `.replit-artifact/artifact.toml` had a blanket production rewrite from every path to `/index.html`, while `public/_redirects` defined a 404 catch-all for unknown routes. The Replit artifact rewrite was removed so route-specific rules could apply.
-- **Impact:** the broad rewrite conflicted with the intended 404 behaviour for unknown paths. The configuration fix is visible in source, but the live HTTP status was not verified.
-- **Evidence:** commits `3fd5ecd` and `a4f85f5`; `.replit-artifact/artifact.toml` and `public/_redirects`.
+- **What happened:** A blanket production rewrite was removed from `.replit-artifact/artifact.toml`, but a later live check found that `public/_redirects` still did not create the expected WordPress 301s. Replit deployment rewrites keep the original URL; they are not HTTP redirects.
+- **Impact:** Removing an app-level rewrite did not prove that old URLs redirected on the published site. Verify the live HTTP status and use hosting that supports 301s when they are required.
+- **Evidence:** commits `3fd5ecd` and `a4f85f5`; `.replit-artifact/artifact.toml`, `public/_redirects`, source PR #1 and [Replit's static deployment documentation](https://docs.replit.com/features/deployment-customization/static-deployments-advanced).
 - **Home:** [PLAYBOOK rule 17](../PLAYBOOK.md#the-rules), and the static-artifact check in the [`release` skill](../template/.agents/skills/release/SKILL.md).
