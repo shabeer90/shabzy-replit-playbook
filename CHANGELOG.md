@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.3.0 (15 Dec 2026)
+
+- **What to do after launch, for SEO** (`modules/public-site.md`): the order of work (indexed, then clicked, then more of what ranks, then head terms), a weekly Search Console report, the indexing checks, Search Console housekeeping, titles, what not to do, and image costs. From Cogniscore lessons 26 to 32.
+- **To upgrade:** nothing is required. A launched public site should read the new section and compare it with what it does.
+
 ## 3.2.0 (7 Dec 2026)
 
 - **The ponytail skill ships in the template** (`template/.agents/skills/ponytail`, with its MIT licence). `AGENTS.md` and `CLAUDE.md` already told every agent to use it, but it only existed as a local copy on the owner's machine. The copy is the one Replit Agent added to Cogniscore, which matches DietrichGebert/ponytail's `skills/ponytail/SKILL.md` on 7 Dec 2026 (Cogniscore lesson 25).

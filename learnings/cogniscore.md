@@ -3,7 +3,7 @@
 - **What it is:** a UK site (cogniscore.co.uk) that scores mushroom and nootropic supplements on how completely brands disclose what's in them.
 - **Stack:** Next.js 15, Tailwind, Supabase, Python agents in GitHub Actions, Claude for scoring and content, Resend for email.
 - **Where it runs:** the site on Replit autoscale; scheduled jobs on GitHub Actions.
-- **Dates:** May to November 2026.
+- **Dates:** May to December 2026.
 - **Evidence:** the project's tests, workflows, agent memory and batch retros. Security lessons that aren't fixed yet are kept as Held back titles only.
 
 ## 1. A merged PR isn't a live PR
@@ -223,3 +223,66 @@
 - **Impact:** this project had the skill in the repo. A new project started from the template would have had instructions pointing at a skill that wasn't there, unless someone copied it in by hand.
 - **Evidence:** Cogniscore commit `73d709c`, by Replit Agent. Its `SKILL.md` matches `skills/ponytail/SKILL.md` in DietrichGebert/ponytail on `main` as of 7 Dec 2026. Whether agents on other projects worked without it wasn't checked.
 - **Home:** [`template/.agents/skills/ponytail`](../template/.agents/skills/ponytail/SKILL.md), and its row in [SKILLS.md](../SKILLS.md).
+
+## 26. The sitemap lost two thirds of its pages to one column
+
+- **When:** Nov 2026
+- **Kind:** Went wrong
+- **What happened:** the sitemap's products query named a column the live table didn't have, because a migration was never applied there. The query failed, and only the static pages were listed.
+- **Impact:** the sitemap listed 30 URLs instead of 94, with no error anywhere.
+- **Evidence:** the live table's columns compared with the query; the sitemap count after the fix. It doesn't show how long the sitemap had been short.
+- **Home:** [the after-launch checklist](../modules/public-site.md#indexing).
+
+## 27. Internal links pointed at URLs that redirect
+
+- **When:** Nov 2026
+- **Kind:** Went wrong
+- **What happened:** comparison URLs sort the two brand slugs and 308 the other order. Five places built the link without sorting, including the footer on every page.
+- **Impact:** Search Console recorded 23 redirecting URLs holding 432 impressions and 9 of the site's 20 clicks, split away from the pages that should have held them.
+- **Evidence:** Search Console's pages report; all links now go through one function, and a test walks every page file for links built by hand.
+- **Home:** [the after-launch checklist](../modules/public-site.md#indexing).
+
+## 28. The page type that ranked wasn't in the sitemap
+
+- **When:** Nov 2026
+- **Kind:** Went wrong
+- **What happened:** comparison pages were meant to enter the sitemap from a table nobody ever filled, so it listed one comparison URL while the build made 406. An audit on 16 Nov checked every page mechanic and concluded nothing on-page was left to fix. It missed this, and that brand pages never named their brand.
+- **Impact:** the only page type earning clicks (24 of 28 at the time) was found only through links.
+- **Evidence:** the sitemap diffed against the pages earning impressions in Search Console. The sitemap and the build now read one list. Indexed pages rose from 77 to 531 between 24 Nov and 8 Dec, while this and other fixes shipped, so that rise isn't this fix alone.
+- **Home:** [the after-launch checklist](../modules/public-site.md#indexing) ("An audit compares what ranks with what's published").
+
+## 29. Linking pages Google would never index
+
+- **When:** Dec 2026
+- **Kind:** Went wrong
+- **What happened:** an "Also compare" list linked 263 comparisons of brands with no category in common, such as coffee against powder. Google crawled them and declined to index them.
+- **Impact:** 83 of 91 URLs in a failed "Crawled - currently not indexed" validation were these, spending crawls on pages that could never rank.
+- **Evidence:** a live crawl on 1 Dec. The links now show only within a shared category, and those pages carry `noindex, follow`. Only two of them had any impressions in 90 days.
+- **Home:** [the after-launch checklist](../modules/public-site.md#indexing).
+
+## 30. A loading screen turned 404s into soft 404s
+
+- **When:** Nov 2026
+- **Kind:** Went wrong
+- **What happened:** unknown product URLs answered 200 with `noindex`, not 404. A `loading.tsx` wraps the route in a streaming boundary, so Next.js sends the 200 before the page reaches `notFound()`. An earlier attempt removed the `loading.tsx` files on the leaf routes, left the one above them, and changed nothing.
+- **Impact:** every made-up product URL was a soft 404, which Google treats poorly, while indexing was the thing being fixed.
+- **Evidence:** a build served against a mock: a new product added after the build answered 200, and a made-up slug 404. An e2e test asserts the status on each dynamic route. Seen on Next 15.5.
+- **Home:** [the after-launch checklist](../modules/public-site.md#indexing); [PLAYBOOK rule 17](../PLAYBOOK.md#the-rules).
+
+## 31. The image cache emptied every minute and every redeploy
+
+- **When:** Dec 2026
+- **Kind:** Went wrong
+- **What happened:** `next/image` kept optimised images for its 60-second default, and the originals in Supabase Storage were served `no-cache` at full size. Each redeploy started with an empty cache.
+- **Impact:** 11.6 GB of cached egress against a 5 GB free quota, with spikes on republish days. The project moved to a paid plan.
+- **Evidence:** Supabase's usage report; the optimiser's response headers before and after. The cache now lasts 30 days, images are shrunk to 1200px at upload with a year's `cache-control`, and the 187 stored images went from 148 MB to 27 MB. That republish days caused the spikes is inferred from their dates.
+- **Home:** [the after-launch checklist](../modules/public-site.md#image-costs).
+
+## 32. A weekly Search Console report chose the work
+
+- **When:** Nov to Dec 2026
+- **Kind:** Worked
+- **What happened:** a GitHub Action read Search Console every Monday and committed a report: queries seen but never clicked, two pages on one query, titles missing the searched words, a URL inspection sample, weakly linked pages. Most SEO changes started from a line in it.
+- **Impact:** changes went to pages Google already ranked 5 to 20, not to head terms at 60 that no edit would move. Weekly impressions rose from 812 to 1,280 in early December.
+- **Evidence:** the reports committed under `seo/reports/`. Clicks stayed low (34 in 90 days), so it proves the method found work, not that the work paid off yet.
+- **Home:** [the after-launch checklist](../modules/public-site.md#measure-it-weekly-from-search-console).

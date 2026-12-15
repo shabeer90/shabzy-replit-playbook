@@ -1,6 +1,6 @@
 # Public sites
 
-For any project with pages people find through search or share. Rules 11 and 22 in [PLAYBOOK.md](../PLAYBOOK.md#the-rules) are the rules; this is the launch baseline and the optional growth work.
+For any project with pages people find through search or share. Rules 11 and 22 in [PLAYBOOK.md](../PLAYBOOK.md#the-rules) are the rules; this is the launch baseline, what to do once Google can see the site, and the optional growth work.
 
 ## SEO and GEO baseline (launch gate)
 
@@ -27,6 +27,71 @@ For any project with pages people find through search or share. Rules 11 and 22 
 Crawler instructions are not access controls. Protected routes still need authentication. Disallowing a crawl can stop the crawler reading `noindex`; a blocked URL may still appear in search. Neither directive guarantees immediate removal.
 
 *On Ihsan:* the private staff portal needed its own initial HTML and response directives, with root robots rules scoped so its public pages stayed crawlable.
+
+## After launch: indexed first, then clicked
+
+Work in this order. Each step is wasted effort until the one before it has moved.
+
+1. **Get the pages indexed.** A page Google hasn't read can't rank for anything.
+2. **Fix pages that rank but get no clicks.** A query at position 20 or better with no clicks is a listing problem: the title or H1 doesn't say what people searched for.
+3. **List and link more of the page type that already ranks.**
+4. **Head terms last.** A broad term at position 60 needs links from other sites. Rewriting the page won't move it.
+
+*On Cogniscore:* comparison pages ranked 4 to 10 and earned 26 of 31 clicks in 90 days. Guides had the most impressions (1,632) at positions 60 to 90 and earned none. Indexed pages went from 77 on 24 Nov to 531 on 8 Dec 2026, the fortnight most of the fixes below shipped. Clicks stayed low (34 in the 90 days to 12 Dec), so this proves indexing moved, not that traffic did. ([Cogniscore lessons 26 to 32](../learnings/cogniscore.md#26-the-sitemap-lost-two-thirds-of-its-pages-to-one-column))
+
+### Measure it weekly, from Search Console
+
+- A scheduled job reads the Search Console API with a read-only service account and commits a report to the repo. Search Console data lags about three days. GitHub's scheduled runs can start hours late, so nothing should depend on the exact hour.
+  *On Cogniscore:* the Monday 07:00 UTC run started at 03:10 the next day.
+- Compare the last 7 days with the 7 before, both from one run's daily series. Subtracting two overlapping 90-day totals measures a few days and labels them a week.
+- The report sections that actually drove work:
+  - **seen but never clicked:** queries at position 20 or better with no clicks, and the page that ranks;
+  - **two of our pages on one query;**
+  - **a title missing the searched words,** for queries at a good position;
+  - **URL inspection** on a rotating slice of the sitemap, since the API has a daily quota **(check current docs)**;
+  - **pages linked from fewer than 3 others;**
+  - **pages with no impressions,** split into not indexed, too few links, and indexed and linked but still earning nothing.
+- Trust Search Console over GA4 when analytics waits for cookie consent.
+- A query with under about 50 impressions a week is noise. Change one thing per page and judge it after two reports.
+
+### Indexing
+
+- **Test the sitemap's size against the database.** A sitemap built from a query fails quietly.
+  *On Cogniscore:* the query named a column the live table didn't have, the whole products query failed, and the sitemap listed 30 URLs instead of 94.
+- **The sitemap and the build read one page list, from one function.** When each works out the set itself, they drift.
+  *On Cogniscore:* the sitemap advertised a ranking page the build had never made (a 404), and listed one comparison URL while the build made 406, because it read a table nobody filled.
+- **Unknown URLs answer a real 404, tested on the built server.** In the Next.js App Router, a `loading.tsx` above a dynamic route streams a 200 before the page can call `notFound()`, so the URL becomes a soft 404: a 200 with `noindex`. An e2e test requests a made-up slug on every dynamic route and asserts the status. Seen on Next 15.5 **(check current docs)**.
+- **Every internal link is built by the function that builds the canonical URL,** and a test fails on links built by hand.
+  *On Cogniscore:* comparison URLs sort the two slugs and 308 the other order. Five places didn't sort. Search Console recorded 23 redirecting URLs holding 432 impressions and 9 of the site's 20 clicks.
+- **Pick related links by category, not by top score.** Linking the top three by score meant the lowest-scoring brands were linked from nowhere.
+- **Don't link pages you don't want indexed, and `noindex` them.**
+  *On Cogniscore:* an "Also compare" list linked 263 comparisons of brands with no category in common. Google crawled them and declined to index them: 83 of 91 URLs in one failed validation were these.
+- **Breadcrumbs:** every crumb except the last needs a URL, or Search Console reports a missing `item`.
+- **No year in a URL.** Put the year in the title, so the URL survives next year's update. (General advice, not measured.)
+
+### Search Console housekeeping
+
+- Request indexing by hand for the few pages that matter most. It's the only direct lever. IndexNow reaches Bing, not Google.
+- Don't start a validation on rows that are true by design: redirects (http, www, a reversed slug) and pages you `noindex` on purpose. They fail every time.
+- "Crawled - currently not indexed" on a healthy page that answers 200 and is in the sitemap is Google's judgement of the page. A failed validation there isn't a bug.
+- Generated `/opengraph-image` URLs turn up as "Crawled - currently not indexed". That's harmless.
+
+### Titles and headings
+
+- For a query ranking 5 to 20 with no clicks, put the searched words in that page's title. A test keeps every title under the length Google shows (Cogniscore allows 62 characters).
+- A page about a brand or product names it in the title, the H1 and the text of links pointing at it ("<Brand> review", not "View full score").
+  *On Cogniscore:* brand pages didn't name their brand, and Google ranked a comparison page for "healthy yeti" instead: 107 impressions at 7.6, no clicks.
+
+### What not to do
+
+- Don't add a rating or shop fields (`aggregateRating`, `shippingDetails`) you can't fill truthfully, just to clear a Search Console warning.
+- Don't prune pages while the indexed count is still climbing.
+- An audit compares what ranks with what's published. Checking each page's mechanics found nothing on Cogniscore while its best-ranking page type was missing from the sitemap.
+
+### Image costs
+
+- `next/image` keeps an optimised image for `minimumCacheTTL` (60 seconds by default in Next 15), then fetches the original again, and every redeploy starts with an empty cache. With originals served `no-cache` from Supabase Storage, Cogniscore used 11.6 GB of cached egress against a 5 GB free quota.
+- Set `minimumCacheTTL` (Cogniscore uses 30 days), shrink images to 1200px when they're uploaded, and upload them with a year's `cache-control`. Cogniscore's 187 stored images went from 148 MB to 27 MB.
 
 ## Growth
 
