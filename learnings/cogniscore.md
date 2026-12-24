@@ -286,3 +286,12 @@
 - **Impact:** changes went to pages Google already ranked 5 to 20, not to head terms at 60 that no edit would move. Weekly impressions rose from 812 to 1,280 in early December.
 - **Evidence:** the reports committed under `seo/reports/`. Clicks stayed low (34 in 90 days), so it proves the method found work, not that the work paid off yet.
 - **Home:** [the after-launch checklist](../modules/public-site.md#measure-it-weekly-from-search-console).
+
+## 33. Failed validations listed pages that were right
+
+- **When:** Dec 2026
+- **Kind:** Worked
+- **What happened:** Search Console emailed that validations for "Not found (404)" (6 URLs) and "Page with redirect" (17 URLs) had failed. Each URL was checked live before anything was changed: status, where redirects end, sitemap membership, and links from hub pages.
+- **Impact:** no change was needed. The 404s were suspended brands, comparisons with them, and two URLs no build makes. The redirects were reversed comparison slugs, http and www, and comparisons with a suspended brand, all ending on a 200. "Fixing" them would have meant serving pages that shouldn't exist.
+- **Evidence:** the live checks on 17 Dec; none of the 23 URLs was in the 654-URL sitemap or linked from 11 hub pages. A week later the noindex and duplicate validations passed and the "All submitted pages" view showed 0 noindex rows.
+- **Home:** [the after-launch checklist](../modules/public-site.md#search-console-housekeeping).
