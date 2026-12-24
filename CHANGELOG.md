@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.3.1 (24 Dec 2026)
+
+- **Search Console housekeeping** (`modules/public-site.md`): check a page before requesting indexing; treat 404s for removed items like redirects and check failed-validation URLs live; read Page indexing under "All submitted pages"; validations take three to four weeks; check what an item's pages earn before removing it. The order-of-work note now has the December numbers: impressions follow indexing, clicks follow position. Cogniscore lesson 33.
+- **To upgrade:** nothing is required.
+
 ## 3.3.0 (15 Dec 2026)
 
 - **What to do after launch, for SEO** (`modules/public-site.md`): the order of work (indexed, then clicked, then more of what ranks, then head terms), a weekly Search Console report, the indexing checks, Search Console housekeeping, titles, what not to do, and image costs. From Cogniscore lessons 26 to 32.

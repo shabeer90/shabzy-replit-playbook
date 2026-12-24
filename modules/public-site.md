@@ -37,7 +37,7 @@ Work in this order. Each step is wasted effort until the one before it has moved
 3. **List and link more of the page type that already ranks.**
 4. **Head terms last.** A broad term at position 60 needs links from other sites. Rewriting the page won't move it.
 
-*On Cogniscore:* comparison pages ranked 4 to 10 and earned 26 of 31 clicks in 90 days. Guides had the most impressions (1,632) at positions 60 to 90 and earned none. Indexed pages went from 77 on 24 Nov to 531 on 8 Dec 2026, the fortnight most of the fixes below shipped. Clicks stayed low (34 in the 90 days to 12 Dec), so this proves indexing moved, not that traffic did. ([Cogniscore lessons 26 to 32](../learnings/cogniscore.md#26-the-sitemap-lost-two-thirds-of-its-pages-to-one-column))
+*On Cogniscore:* comparison pages ranked 4 to 10 and earned 26 of 31 clicks in 90 days. Guides had the most impressions (1,632) at positions 60 to 90 and earned none. Indexed pages went from 77 on 24 Nov to 531 on 8 Dec 2026, the fortnight most of the fixes below shipped. Clicks stayed low (34 in the 90 days to 12 Dec), so this proves indexing moved, not that traffic did. By 22 Dec, 573 pages were indexed. Weekly impressions rose by about half in each of two December weeks (812 to 1,280, then 1,182 to 1,765) while clicks went from 5 to 8, because 65% of impressions came from positions past 50. Indexing grows impressions. Only position grows clicks. ([Cogniscore lessons 26 to 32](../learnings/cogniscore.md#26-the-sitemap-lost-two-thirds-of-its-pages-to-one-column))
 
 ### Measure it weekly, from Search Console
 
@@ -71,8 +71,14 @@ Work in this order. Each step is wasted effort until the one before it has moved
 
 ### Search Console housekeeping
 
-- Request indexing by hand for the few pages that matter most. It's the only direct lever. IndexNow reaches Bing, not Google.
-- Don't start a validation on rows that are true by design: redirects (http, www, a reversed slug) and pages you `noindex` on purpose. They fail every time.
+- Request indexing by hand for the few pages that matter most. It's the only direct lever. IndexNow reaches Bing, not Google. First check each page live: it answers 200, has no `noindex` in the HTML or the `x-robots-tag` header, and is in the sitemap.
+- Don't start a validation on rows that are true by design: redirects (http, www, a reversed slug), pages you `noindex` on purpose, and 404s for things you removed. They fail every time. When a "some fixes failed" email arrives, check each listed URL live instead: a 404 or redirect is fine if the URL is out of the sitemap and nothing on the site links to it.
+  *On Cogniscore:* the 6 failed 404s were suspended brands, comparisons with them, and two URLs no build makes; the 17 failed redirects all ended on a 200. None was in the sitemap or linked from 11 hub pages checked.
+- Read the Page indexing report with the filter set to "All submitted pages" as well as "All known pages". Submitted means the sitemap, so noindex, redirect and 404 rows there should be 0. Rows under known pages only are usually the URLs you excluded on purpose.
+  *On Cogniscore:* noindex showed 39 under known pages (the excluded cross-category comparisons) and 0 under submitted pages.
+- A validation takes three to four weeks. Cogniscore's ran 25 Nov to 19 Dec and 26 Nov to 22 Dec.
+- Before removing or suspending an item, look at what its pages earn in Search Console. Its pages go with it.
+  *On Cogniscore:* suspending one brand redirected the comparison that had led all comparisons on impressions in November (214 at position 5.5).
 - "Crawled - currently not indexed" on a healthy page that answers 200 and is in the sitemap is Google's judgement of the page. A failed validation there isn't a bug.
 - Generated `/opengraph-image` URLs turn up as "Crawled - currently not indexed". That's harmless.
 
